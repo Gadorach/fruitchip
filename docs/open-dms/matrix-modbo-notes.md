@@ -117,6 +117,8 @@ The mailbox routine writes `0x4D`, then the command high/low bytes, to `0x1FC000
 3. **Cryptanalysis of the flash images.** The fixed core is identical across versions, so a static-key stream/block cipher or a fixed compressed format is likely. Known plaintext exists for the banner, logo BSS, and plaintext stub, but no plaintext of the core is available yet. This is the least attractive route without more samples/oracle output.
 4. **Search for leaked sources/keys.** No public leak was found in the archive, 78edu's repository, or web/code searches. The 78edu README asks for exactly this information; its author also considers the encryption unsolved.
 
+See [matrix-key-strategy.md](matrix-key-strategy.md) for the proposed next experiments: first test whether the plaintext stage-1 loader can be hijacked without touching the encrypted core, then use a real PS2 + flash emulator + logic analyzer as a chosen-input decryption oracle if needed.
+
 Once decrypted, the main firmware can be decompiled with the same Ghidra 10.4 + `ghidra-emotionengine-reloaded` workflow used for DMS3 (`r5900:LE:32:default`). The updater decompilation in this note used that combination successfully.
 
 ## 5. MMCE boot and Crystal Chip v5
