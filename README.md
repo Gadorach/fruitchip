@@ -1,3 +1,7 @@
+# Open-DMS fork
+
+This fork (`Gadorach/fruitchip`, branch `open-dms`) is exploring an open-source DMS3-class replacement built on fruitchip. See [docs/open-dms/README.md](docs/open-dms/README.md) for the architecture, fork survey, hardware pin plan and phased roadmap, and [docs/open-dms/cdvd-protocol.md](docs/open-dms/cdvd-protocol.md) for the CDVD/SCEX behavioral notes. The upstream firmware below is unchanged while the design is being reviewed.
+
 # Features
 - OSDSYS hooking
 
