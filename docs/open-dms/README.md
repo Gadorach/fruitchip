@@ -76,7 +76,9 @@ Reviewed 2026-12; GitHub reported three forks of `awaken1ng/fruitchip`.
 
 Related but not a fork:
 
-- **`saildot4k/Crystal-Chip-R34-v6`** (GPL-2.0) is a maintained 2007 Crystal Chip firmware/script tree. `SRC/CCHW.S` defines the PS2-side hardware interface (`CC_CDVD_SetPatchCtrl`, bits `CDVD_MECHA_EN`, `CDVD_SCEX_EN`, `CDVD_BT_EN`, region fields `CDVD_SCEI/A/E`). `SRC/OSDPAY.S` shows how it toggles disc auth around the PS2LOGO and PS1 boot hooks, derives SCEX region from ROMVER (`I`/`A`/`E`), and cycles the tray to regenerate SCEX. This is excellent **behavioral reference** for the software flow in Phase 2. It has no FPGA/CPLD RTL. Its GPL-2.0-only license is not compatible with copying code into this GPL-3.0 fork, so use it as a reference and write independent code.
+- **`saildot4k/Crystal-Chip-R34-v6`** / **`-v5`** (GPL-2.0) are maintained 2007 Crystal Chip firmware/script trees. `SRC/CCHW.S` defines the PS2-side hardware interface (`CC_CDVD_SetPatchCtrl`, bits `CDVD_MECHA_EN`, `CDVD_SCEX_EN`, `CDVD_BT_EN`, region fields `CDVD_SCEI/A/E`). `SRC/OSDPAY.S` shows how it toggles disc auth around the PS2LOGO and PS1 boot hooks, derives SCEX region from ROMVER (`I`/`A`/`E`), and cycles the tray to regenerate SCEX. This is excellent **behavioral reference** for the software flow in Phase 2. It has no FPGA/CPLD RTL. Its GPL-2.0-only license is not compatible with copying code into this GPL-3.0 fork, so use it as a reference and write independent code.
+- **MMCE boot is already in upstream fruitchip** via the `PS2BBL (MMCE)` app (`make packed MMCE=1`) and `OSDMenu`, both built into the app partition. Crystal Chip v5's `BOOT_DEV=4/5` path is an *automatic* `moduleload ... mmce0:/BM/...` variant using `MMCEMAN.IRX` from `mc0:/BM/SHARED`. See [matrix-modbo-notes.md](matrix-modbo-notes.md).
+- **Matrix Infinity / Modbo 5.0D flash dumps** are obfuscated/encrypted. The official 1.93 updater is unpacked and its flash-programming protocol recovered; the main encrypted core still needs the chip's decryption logic or a physical-chip oracle. Details, image layout and dump hashes are in [matrix-modbo-notes.md](matrix-modbo-notes.md).
 
 ## 4. Target architecture
 
@@ -184,6 +186,7 @@ All of this is PS2-side code in `fruitchip-loader` / `fruitchip-menu`, not MCU t
 | Fast boot | parse `SYSTEM.CNF` `BOOT2=` from the disc and `LoadExecPS2`, or delegate to OSDMenu/PS2BBL | DMS3 does this inside EELOAD; clean-room code can follow public PS2SDK patterns |
 | Memory-card ELF boot | launch `mc0:/BOOT/BOOT.ELF` (and `mc1:`) | configurable path; same as DMS3 Dev.olution 1/OSDMenu |
 | HDD boot | use PS2SDK `ATAD`/PFS or launch OSDMenu/PS2BBL HDD paths | DMS3 uses an embedded IOP helper + Dev.olution 2; no need to copy its binary |
+| MMCE boot | already upstream: `PS2BBL (MMCE)` app and `OSDMenu`; optional native autoboot entry | Crystal Chip v5 `BOOT_DEV=4/5` is behavioral reference only |
 | PS1 mode | menu item / Circle shortcut sets `scex=on`, CDVD auth off, pulses tray, then enters PS1 boot | Crystal Chip OSDPAY provides behavioral reference; exact PS1 launch API needs console testing |
 | DVD mode | mode `00` (no hardware patch) and launch OSD/browser or DVD player | matches DMS3's Square/DVD mode writing mode byte 0 |
 | PS2 video fix | use OSDMenu/Neutrino GSM or clean-room kernel video hook | DMS3 values: None / Colour carrier / Force PAL / Force NTSC / PAL60 |
