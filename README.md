@@ -7,7 +7,7 @@ This fork (`Gadorach/fruitchip`, branch `open-dms`) is exploring an open-source 
 
 # Supported models
 
-Only 77k and 2.20 90k were tested, but should at least work on any other 2.20 model.
+The original author tested 77k and 2.20 90k, but it should at least work on any other 2.20 model. [PR #2](https://github.com/awaken1ng/fruitchip/pull/2) additionally reported SCPH-39000 (ROM 1.60) and SCPH-77000 working reliably.
 
 Other non-protokernel models untested.
 
